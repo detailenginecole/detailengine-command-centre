@@ -1,3 +1,4 @@
+import { commandCentreSyncSecret } from "../../lib/command-centre-secret";
 import { NextResponse } from "next/server";
 import { getDetailEngineUser, isAuthEnabled } from "../../lib/auth";
 import { createSupabaseServerClient } from "../../lib/supabase/server";
@@ -23,7 +24,7 @@ export async function GET(request: Request) {
     const value = source.searchParams.get(key);
     if (value !== null) target.searchParams.set(key, value);
   }
-  const secret = process.env.DETAILENGINE_SYNC_SECRET;
+  const secret = token ? null : await commandCentreSyncSecret();
   const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const response = await fetch(target, {
     cache: "no-store",

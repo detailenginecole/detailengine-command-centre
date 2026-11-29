@@ -1,3 +1,4 @@
+import { commandCentreSyncSecret } from "../../lib/command-centre-secret";
 import { NextRequest, NextResponse } from "next/server";
 import { getDetailEngineUser, isAuthEnabled } from "../../lib/auth";
 
@@ -7,10 +8,10 @@ export async function POST(request: NextRequest) {
   if (isAuthEnabled() && !await getDetailEngineUser()) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const secret = process.env.DETAILENGINE_SYNC_SECRET;
+  const secret = await commandCentreSyncSecret().catch(() => null);
   if (!secret) {
     return NextResponse.json(
-      { error: "Feedback actions are built but the hosting secret still needs to be connected." },
+      { error: "Feedback actions are built but the Supabase Vault sync secret is unavailable." },
       { status: 503 },
     );
   }

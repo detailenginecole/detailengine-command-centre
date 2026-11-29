@@ -1,3 +1,4 @@
+import { commandCentreSyncSecret } from "./command-centre-secret";
 import { isClientId } from "./client-identity";
 import type { CommandCentreData } from "../components/CommandCentre";
 import { isAuthEnabled } from "./auth";
@@ -10,11 +11,11 @@ export const DATA_URL = process.env.VERCEL_ENV === "production"
 export async function loadCommandCentre(idOrLegacySlug?: string): Promise<CommandCentreData> {
   const url = new URL(DATA_URL);
   if (idOrLegacySlug !== undefined) url.searchParams.set(isClientId(idOrLegacySlug) ? "client_id" : "slug", idOrLegacySlug);
-  const secret = process.env.DETAILENGINE_SYNC_SECRET;
   const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
   const token = isAuthEnabled()
     ? (await (await createSupabaseServerClient()).auth.getSession()).data.session?.access_token
     : null;
+  const secret = token ? null : await commandCentreSyncSecret();
   const response = await fetch(url.toString(), {
     cache: "no-store",
     headers: {
