@@ -30,14 +30,13 @@ a staging domain to that branch in the Vercel project settings.
 
 ## Environment variables
 
-Copy `.env.example` to `.env.local` for local work. Add the same six variables
-to Vercel for Production, Preview, and Development as appropriate.
+Copy `.env.example` to `.env.local` for local work. Configure the public Supabase variables and the deployment-specific settings in Vercel.
 
 Never place the Supabase secret key or `service_role` key in a `NEXT_PUBLIC_`
 variable. The browser only receives the Supabase publishable key.
 
-The server-only `DETAILENGINE_SYNC_SECRET` must match the secret used by the
-DetailEngine Supabase Edge Functions.
+Trusted Command Centre and Start requests resolve the scoped
+[DetailEngine Vault](https://supabase.com/dashboard/project/pcegpghnijnesltfbbaa/integrations) sync entry from the server. The production name is `detailengine_schema_sync_secret`. Staging looks up `detailengine_schema_sync_secret_preview`. Provision a separately scoped test value when exercising the trusted sync path. Signed-in staff requests use their Supabase session. For local development only, `DETAILENGINE_SYNC_SECRET` can be set in `.env.local`.
 
 Account-management writes do not use this shared secret. They forward the
 signed-in Supabase access token to the JWT-protected
