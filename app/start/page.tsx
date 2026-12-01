@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description: "Create a secure DetailEngine setup checkout during a sales call.",
 };
 
-export default function StartPage() {
-  return <SalesStartPage />;
+export default async function StartPage({searchParams}:{searchParams: Promise<Record<string,string|string[]|undefined>>}) {
+  const q = await searchParams;
+  return <SalesStartPage proposal={q} />;
 }
