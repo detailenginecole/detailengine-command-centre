@@ -64,17 +64,20 @@ function formatAdSpend(amountUsd: number) {
 }
 
 export function SalesStartClient({
+  proposal, presentations = [],
   staffName,
   staffEmail,
   stripePublishableKey = "",
   previewMode = false,
 }: {
+  proposal?: {name:string;setup:number;management:number;daily:number;goal:number};
+  presentations?: {client_id:string;title:string}[];
   staffName: string;
   staffEmail: string;
   stripePublishableKey?: string;
   previewMode?: boolean;
 }) {
-  const [form, setForm] = useState<FormState>(initialForm);
+  const [form, setForm] = useState<FormState>(proposal ? {...initialForm,businessName:proposal.name,opportunityGoal:String(proposal.goal),dailyBudget:String(proposal.daily)} : initialForm);
   const [submitted, setSubmitted] = useState<FormState | null>(null);
   const [paymentMode, setPaymentMode] = useState<PaymentMode | null>(null);
   const [checkout, setCheckout] = useState<CheckoutResult | null>(null);
@@ -83,10 +86,10 @@ export function SalesStartClient({
   const [complete, setComplete] = useState(false);
   const [copied, setCopied] = useState(false);
   const [showHostedPreview, setShowHostedPreview] = useState(false);
-  const [setupFeeCad, setSetupFeeCad] = useState(defaultSetupFeeCad);
+  const [setupFeeCad, setSetupFeeCad] = useState(proposal?.setup ?? defaultSetupFeeCad);
   const [feeDraft, setFeeDraft] = useState(String(defaultSetupFeeCad));
   const [editingAmount, setEditingAmount] = useState<EditableAmount | null>(null);
-  const [retainer, setRetainer] = useState(2500);
+  const [retainer, setRetainer] = useState(proposal?.management ?? 2500);
   const [retainerDraft, setRetainerDraft] = useState("2500");
   const [budgetDraft, setBudgetDraft] = useState("");
   const [error, setError] = useState("");
@@ -351,7 +354,7 @@ export function SalesStartClient({
         <div className={styles.brand}>
           <Image src="/brand/detailengine-horizontal-graphite.svg" alt="DetailEngine" width={220} height={40} priority />
         </div>
-        <span className={styles.pageName}>New client setup</span>
+        {presentations.length > 0 ? <select aria-label="Sales presentation" value="" onChange={e=>{if(e.target.value)window.location.assign("/start/presentations/"+encodeURIComponent(e.target.value)+"/index.html");}}><option value="">New client setup</option>{presentations.map(p=><option key={p.client_id} value={p.client_id}>{p.title}</option>)}</select> : <span className={styles.pageName}>New client setup</span>}
       </header>
 
       {editingAmount && !checkout && !complete && (

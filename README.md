@@ -160,3 +160,7 @@ The shared Drive DetailEngine — v1 Brand Kit is the visual source of truth. La
 ## Start daily ad spend editor — 2026-11-25
 
 The Ad Spend summary opens the same focused amount editor as the setup and management fees. Enter a daily USD budget; the editor and summary show its 28-day total (daily budget × 28). Save updates the existing dailyBudget form value used by the contract/payment request; Cancel and Escape discard the draft. The duplicate daily-budget field below is removed, and every Client details field occupies its own line. Existing budget limits, currencies, payment processing and contract terms remain unchanged.
+
+### Staff sales presentations
+
+Start’s presentation picker lists published cover pages from the staff-only sales presentation asset table, keyed by the existing client UUID. HTML, images and manual funnel previews are served through the authenticated Start route with private, non-cacheable responses. Presenters may carry an explicitly selected scenario into the existing setup form for review before payment.
